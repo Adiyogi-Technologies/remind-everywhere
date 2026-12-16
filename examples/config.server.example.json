@@ -1,0 +1,14 @@
+{
+  "timezone": "Europe/London",
+  "default_channels": ["popup", "phone"],
+  "channels": {
+    "popup": { "type": "macos_popup" },
+    "phone": { "type": "command", "command": "my-messaging-cli send-to-me {text}", "max_per_day": 3 }
+  },
+  "server": {
+    "template_file": "~/.config/remind-everywhere/server-cron.template",
+    "apply_command": "ssh myserver 'sudo tee /etc/cron.d/remind-${id} >/dev/null'",
+    "delete_command": "ssh myserver 'sudo rm -f /etc/cron.d/remind-${id}'",
+    "replaces_first_of": "phone"
+  }
+}

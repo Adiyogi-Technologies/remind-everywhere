@@ -1,0 +1,20 @@
+{
+  "timezone": "Europe/London",
+  "path_extra": ["~/.local/bin"],
+  "default_channels": ["popup", "phone", "email"],
+  "channels": {
+    "popup": { "type": "macos_popup" },
+    "phone": {
+      "type": "command",
+      "command": "my-messaging-cli send-to-me {text}",
+      "max_per_day": 3
+    },
+    "email": {
+      "type": "email_gmail",
+      "to": "you@example.com",
+      "token_file": "~/.config/remind-everywhere/gmail-token.json",
+      "client_file": "~/.config/remind-everywhere/gmail-client.json",
+      "max_per_day": 1
+    }
+  }
+}

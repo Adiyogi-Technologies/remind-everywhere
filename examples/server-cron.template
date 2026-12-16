@@ -1,0 +1,2 @@
+# remind-everywhere ${id}. Fires once a year at the same date; `remind done ${id}` deletes this file.
+${minute} ${hour} ${day} ${month} * myuser my-messaging-cli send-to-me '${text_json}'

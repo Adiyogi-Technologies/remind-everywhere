@@ -1,0 +1,24 @@
+# Example for a Kubernetes CronJob that POSTs the reminder to your own messaging endpoint.
+# apply_command: "ssh myserver 'kubectl apply -f -'"
+# delete_command: "ssh myserver 'kubectl -n reminders delete cronjob remind-${id} --ignore-not-found'"
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: remind-${id}, namespace: reminders}
+spec:
+  schedule: "${minute} ${hour} ${day} ${month} *"
+  timeZone: ${tz}
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 120
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: reminder
+            image: curlimages/curl:8.10.1
+            env:
+            - name: REMINDER_BODY
+              value: '${text_json}'
+            command: ["sh","-c","curl -sS -f --max-time 60 -X POST --data-binary \"$REMINDER_BODY\" https://example.invalid/send-to-me"]
